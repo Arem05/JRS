@@ -1,0 +1,206 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(180deg, #fff8f0, #fefaf6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Floating Flowers Animation */
+.flowers {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.flowers span {
+    position: absolute;
+    font-size: 22px;
+    opacity: 0.6;
+    animation: drift 8s infinite ease-in-out;
+}
+
+.flowers span:nth-child(1) { top: 15%; left: 10%; animation-delay: 0s; font-size: 24px; }
+.flowers span:nth-child(2) { top: 25%; left: 85%; animation-delay: 1s; font-size: 20px; }
+.flowers span:nth-child(3) { top: 50%; left: 5%; animation-delay: 2.5s; font-size: 26px; }
+.flowers span:nth-child(4) { top: 70%; left: 80%; animation-delay: 3.5s; font-size: 22px; }
+.flowers span:nth-child(5) { top: 10%; left: 60%; animation-delay: 4.5s; font-size: 25px; }
+.flowers span:nth-child(6) { top: 80%; left: 30%; animation-delay: 5.5s; font-size: 21px; }
+.flowers span:nth-child(7) { top: 40%; left: 90%; animation-delay: 6.5s; font-size: 23px; }
+
+@keyframes drift {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.6; }
+    100% {
+        transform: translateY(-100vh) rotate(20deg);
+        opacity: 0;
+    }
+}
+
+/* Screens */
+.screen {
+    display: none;
+    z-index: 10;
+    padding: 20px;
+    width: 100%;
+    max-width: 450px;
+}
+
+.screen.active {
+    display: block;
+    animation: fadeIn 1s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Card Design */
+.card {
+    background: #ffffff;
+    padding: 40px 30px;
+    border-radius: 24px;
+    box-shadow: 0 8px 32px rgba(180, 160, 140, 0.15);
+    text-align: center;
+    border: 1px solid #f0e6dc;
+}
+
+.bouquet-preview {
+    font-size: 50px;
+    margin-bottom: 20px;
+    animation: gentleBounce 2s infinite ease-in-out;
+}
+
+@keyframes gentleBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.card h2 {
+    color: #6b5d4f;
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #9a8c7d;
+    font-size: 0.95rem;
+    margin-bottom: 25px;
+}
+
+input {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1px solid #e0d6cc;
+    border-radius: 12px;
+    font-size: 1rem;
+    margin-bottom: 15px;
+    outline: none;
+    transition: border 0.3s;
+    background: #fefdfb;
+}
+
+input:focus {
+    border-color: #c9b9a9;
+}
+
+button {
+    background: linear-gradient(135deg, #d9c7b8, #c9b9a9);
+    color: #5a4d40;
+    border: none;
+    padding: 12px 32px;
+    font-size: 1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #c9b9a9, #b9a999);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(160, 140, 120, 0.2);
+}
+
+.error {
+    color: #d46a6a;
+    margin-top: 10px;
+    display: none;
+    font-size: 0.85rem;
+}
+
+/* Message Screens */
+.message-card {
+    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.bouquet {
+    font-size: 60px;
+    margin-bottom: 30px;
+    animation: bloom 1.5s ease-out forwards;
+    opacity: 0;
+    transform: scale(0.5);
+}
+
+.sunflower {
+    font-size: 60px;
+    margin-bottom: 30px;
+    animation: popIn 1s ease-out forwards;
+    opacity: 0;
+    transform: scale(0.3);
+}
+
+@keyframes bloom {
+    0% { opacity: 0; transform: scale(0.5) rotate(-10deg); }
+    60% { transform: scale(1.1) rotate(3deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+@keyframes popIn {
+    0% { opacity: 0; transform: scale(0.3); }
+    60% { transform: scale(1.2); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+.hidden-text {
+    color: #5a4d40;
+    font-size: 1.3rem;
+    line-height: 1.8;
+    min-height: 80px;
+    opacity: 0;
+    transform: translateY(15px);
+    transition: all 1s ease-out;
+}
+
+.hidden-text.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.next-btn {
+    margin-top: 25px;
+    opacity: 0;
+}
+
+.closing-text {
+    margin-top: 25px;
+    font-style: italic;
+    color: #8b7d6f;
+}

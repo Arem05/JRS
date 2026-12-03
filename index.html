@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For JHIOVIE ROSE SARMIENTO</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Floating White Flowers Background -->
+    <div class="flowers">
+        <span>🤍</span>
+        <span>🌸</span>
+        <span>🤍</span>
+        <span>🌼</span>
+        <span>🤍</span>
+        <span>🪻</span>
+        <span>🤍</span>
+    </div>
+
+    <!-- Name Input Screen -->
+    <div id="inputScreen" class="screen active">
+        <div class="card">
+            <div class="bouquet-preview">💐</div>
+            <h2>Para sa'yo to, boi HAHAHAHA</h2>
+            <p>Input your name para mag-open</p>
+            <input type="text" id="nameInput" placeholder="Lagay mo nn ko sa'yo">
+            <button onclick="checkName()">upinsisame</button>
+            <p id="errorMsg" class="error">MALI PANGALAN, BOI</p>
+        </div>
+    </div>
+
+    <!-- Message Screen 1 -->
+    <div id="messageScreen1" class="screen">
+        <div class="card message-card">
+            <div class="bouquet">💐</div>
+            <h1 id="messageText1" class="hidden-text"></h1>
+            <button id="nextBtn1" class="next-btn" onclick="showScreen2()">Next moooo</button>
+        </div>
+    </div>
+
+    <!-- Message Screen 2 -->
+    <div id="messageScreen2" class="screen">
+        <div class="card message-card">
+            <div class="sunflower">🌻</div>
+            <h1 id="messageText2" class="hidden-text"></h1>
+            <p class="closing-text">— rai</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
